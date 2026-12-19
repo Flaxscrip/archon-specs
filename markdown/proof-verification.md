@@ -69,7 +69,7 @@ The `proof.verificationMethod` field identifies which key was used to create the
 A verifier is stricter about one of these than the others:
 
 - **Asset create** requires the full form. The DID before the fragment must equal the operation's `controller`; a relative reference is refused.
-- **Update and delete** accept the full form or a relative reference such as `#key-1`. A relative reference resolves against the DID of the document that authorizes the operation: the DID itself for an agent, the owner's for an asset. A reference that names the asset's own DID is refused, since an asset has no keys.
+- **Update and delete** accept the full form or a relative reference such as `#key-1`. A relative reference resolves against the DID of the document that authorizes the operation: the DID itself for an agent, the owner's for an asset. The verifier then looks the reference up among that document's `verificationMethod` entries by normalized ID, expanding a relative method ID against the same DID, and refuses the operation when no entry matches. It does not check which DID a full reference names: an asset has no keys, so the key always comes from the owner's document.
 
 The following sequence illustrates credential verification only.
 
