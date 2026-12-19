@@ -74,7 +74,7 @@ This is sibling preference, not a global CID sort; predecessors still precede su
 
 Imported candidates, including currently rejected and displaced branches, are retained separately from accepted histories. Changes to controller history or anchor evidence MUST reconsider dependent histories and deferred predecessors. Removing controller evidence also revalidates dependents. Startup reconstructs accepted state before serving history reads. Accepted-history exports alone do not preserve every candidate or retrieval alias required for reconstruction.
 
-`confirmed` records expected-registry anchoring; it does not prove all controller history is available or authorization is irrevocable. Nodes compute their best state from available evidence. Agreement requires the same retained evidence, protocol rules, and interpretation of trusted registry data.
+`confirmed` records expected-registry anchoring for every version after the creation. The creation itself is always reported as confirmed, whatever registry its receipt is on, because creation does not wait for a chain anchor. `confirmed` does not prove all controller history is available or authorization is irrevocable. Nodes compute their best state from available evidence. Agreement requires the same retained evidence, protocol rules, and interpretation of trusted registry data.
 
 
 ### Formally Proved Properties
